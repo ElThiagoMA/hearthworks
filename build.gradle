@@ -27,6 +27,12 @@ sourceSets.main.resources {
 }
 
 repositories {
+    // Ponder and Flywheel (Create's own libraries). Create bundles them inside its jar, so they are not on the
+    // compile classpath by themselves, but javac needs them to resolve KineticBlockEntity's supertypes.
+    maven {
+        name = 'CreateMod'
+        url = 'https://maven.createmod.net'
+    }
     // Create and Tough As Nails are resolved from the Modrinth Maven (group maven.modrinth).
     exclusiveContent {
         forRepository {
@@ -132,6 +138,10 @@ dependencies {
     // To test, drop the built jar into an instance that already has Create, Flywheel, Ponder and Tough As Nails.
     compileOnly "maven.modrinth:create:${create_version}"
     compileOnly "maven.modrinth:tough-as-nails:${tan_version}"
+    // Compile-time only: javac fails with "class file for net.createmod.ponder.api.VirtualBlockEntity not found"
+    // without Ponder. transitive=false keeps their own dependencies out.
+    compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}") { transitive = false }
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
