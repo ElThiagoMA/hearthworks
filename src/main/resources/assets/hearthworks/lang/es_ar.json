@@ -1,0 +1,8 @@
+{
+  "block.hearthworks.frost_ward": "Guardahielo",
+  "hearthworks.goggles.frost": "Escarcha: %s%%",
+  "hearthworks.goggles.warning": "¡A punto de congelarse! (%s%% de escarcha)",
+  "hearthworks.goggles.warning.hint": "Ponele techo, un Blaze Burner encendido o un Guardahielo.",
+  "hearthworks.goggles.frozen": "Congelada",
+  "hearthworks.goggles.frozen.hint": "No funciona hasta que se derrita la escarcha. Acercale calor o un Guardahielo."
+}

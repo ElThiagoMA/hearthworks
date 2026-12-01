@@ -1,0 +1,50 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Hearthworks contributors"
+description='''
+Bridges Create and Tough As Nails for an endless-winter survival pack.
+
+ - Create heat (Blaze Burners and any block that registers a Create BoilerHeater) now warms players through Tough As Nails.
+ - Outdoor positions can be forced to an icy temperature while it snows, or permanently, whatever mod produces the snow.
+ - Create machines open to the sky build up frost in winter: sources lose stress capacity, consumers overload the network.
+   A roof stops it, heat or a Frost Ward melts it, and the Engineer's Goggles warn before a machine freezes.
+'''
+
+[[mixins]]
+config="hearthworks.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="toughasnails"
+    type="required"
+    reason="Hearthworks plugs into the Tough As Nails temperature API."
+    versionRange="[10.1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="required"
+    reason="Hearthworks reads heat from Create's BoilerHeater API."
+    versionRange="[6.0.0,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,8 @@
+{
+  "block.hearthworks.frost_ward": "Frost Ward",
+  "hearthworks.goggles.frost": "Frost: %s%%",
+  "hearthworks.goggles.warning": "About to freeze! (%s%% frost)",
+  "hearthworks.goggles.warning.hint": "Add a roof, a lit Blaze Burner or a Frost Ward.",
+  "hearthworks.goggles.frozen": "Frozen solid",
+  "hearthworks.goggles.frozen.hint": "It will not work until the frost melts. Add heat or a Frost Ward."
+}
