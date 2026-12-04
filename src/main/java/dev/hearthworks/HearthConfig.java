@@ -45,6 +45,8 @@ public final class HearthConfig {
     public static final ModConfigSpec.IntValue FREEZE_HEAT_THRESHOLD;
     public static final ModConfigSpec.IntValue FREEZE_WARD_RADIUS;
     public static final ModConfigSpec.BooleanValue FREEZE_PARTICLES;
+    public static final ModConfigSpec.BooleanValue FREEZE_OVERLAY;
+    public static final ModConfigSpec.IntValue FREEZE_OVERLAY_RANGE;
 
     static {
         BUILDER.push("winter");
@@ -125,6 +127,13 @@ public final class HearthConfig {
         FREEZE_PARTICLES = BUILDER
                 .comment("Show snowflake particles on machines that are close to freezing.")
                 .define("particles", true);
+        FREEZE_OVERLAY = BUILDER
+                .comment("Client side: draw an icy layer over machines with frost. It grows thicker and more opaque as the frost rises.",
+                        "Turn it off if it ever glitches with a shader pack.")
+                .define("visual_overlay", true);
+        FREEZE_OVERLAY_RANGE = BUILDER
+                .comment("Client side: the icy layer is only drawn within this many blocks of the player.")
+                .defineInRange("overlay_range", 48, 8, 128);
         BUILDER.pop();
     }
 
