@@ -105,14 +105,31 @@ public final class FrostLogic {
         return 1.0F + (drag - 1.0F) * frost;
     }
 
-    /** True when a client sync is due because the visible frost percentage moved. */
+    /**
+     * True when a client sync is due because the visible frost percentage moved. Reaching exactly 100 % or 0 % always
+     * counts: with plain rounding, 99 % and 100 % fall in the same step, so the last bit would never reach the client
+     * and the goggles would stay stuck at 99 %.
+     */
     public static boolean syncChanged(float before, float after) {
-        return Math.round(before * SYNC_STEPS) != Math.round(after * SYNC_STEPS);
+        return steppedChange(before, after, SYNC_STEPS);
     }
 
-    /** True when the kinetic network has to be recalculated because the frost effect moved a notch. */
+    /**
+     * True when the kinetic network has to be recalculated because the frost effect moved a notch. Same extreme
+     * handling as {@link #syncChanged}: a machine that just became fully frozen (or fully thawed) must be recomputed.
+     */
     public static boolean networkChanged(float before, float after) {
-        return Math.round(before * NETWORK_STEPS) != Math.round(after * NETWORK_STEPS);
+        return steppedChange(before, after, NETWORK_STEPS);
+    }
+
+    private static boolean steppedChange(float before, float after, float steps) {
+        if (before == after) {
+            return false;
+        }
+        if (after >= 1.0F || after <= 0.0F) {
+            return true;
+        }
+        return Math.round(before * steps) != Math.round(after * steps);
     }
 
     public static boolean isWarning(float frost) {
