@@ -14,7 +14,7 @@ Bridges Create and Tough As Nails for an endless-winter survival pack.
  - Outdoor positions can be forced to an icy temperature while it snows, or permanently, whatever mod produces the snow.
  - Create machines open to the sky build up frost in winter: sources lose stress capacity, consumers overload the network.
    A roof stops it, heat or a Frost Ward melts it, and the Engineer's Goggles warn before a machine freezes.
- - Frosted machines grow a visible layer of ice (client option visual_overlay), and the Frost Ward glows and sparkles.
+ - Frosted machines grow a visible layer of ice (client option visual_overlay), and the Frost Ward glows, sparkles and visibly thaws the machines around it.
 '''
 
 [[mixins]]
