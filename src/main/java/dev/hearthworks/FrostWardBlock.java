@@ -5,17 +5,37 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import dev.hearthworks.client.FrostWardEffects;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The Frost Ward. It has no logic of its own ({@link dev.hearthworks.frost.FrostLogic} looks for it around each
  * exposed machine); this class only adds the ambient animation: a slow ring of snowflakes around the block and the
- * odd spark rising from it. The texture itself is animated through its .mcmeta file.
+ * odd spark rising from it. The texture itself is animated through its .mcmeta file. The heavier effect (heat streams, meltwater, the
+ * expanding ring) lives in {@link FrostWardEffects}.
  */
-public class FrostWardBlock extends Block {
+public class FrostWardBlock extends Block implements EntityBlock {
 
     public FrostWardBlock(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new FrostWardBlockEntity(pos, state);
+    }
+
+    /** Client only: the thawing animation. The server has nothing to tick here. */
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (!level.isClientSide || type != HearthBlockEntities.FROST_WARD.get()) {
+            return null;
+        }
+        return (lvl, pos, st, be) -> FrostWardEffects.tick(lvl, pos);
     }
 
     @Override

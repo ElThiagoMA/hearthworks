@@ -49,8 +49,10 @@ public final class FrostOverlayRenderer {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Hearthworks.MOD_ID, "block/frost_overlay");
 
-    /** Below this the machine looks clean. */
+    /** Below this the machine looks clean (no ice layer is drawn). */
     private static final float MIN_FROST = 0.08F;
+    /** Machines with at least this much frost are tracked, so the Frost Ward can show it melting them. */
+    private static final float TRACK_FROST = 0.02F;
     private static final int RESCAN_TICKS = 10;
 
     /** Machines with frost near the player, refreshed a few times per second instead of every frame. */
@@ -58,6 +60,11 @@ public final class FrostOverlayRenderer {
     private static int tickCounter;
 
     private FrostOverlayRenderer() {
+    }
+
+    /** Frosted machines near the player, as of the last rescan. Read-only; used by {@link FrostWardEffects}. */
+    public static List<BlockEntity> frostedMachines() {
+        return NEARBY;
     }
 
     @SubscribeEvent
@@ -89,7 +96,7 @@ public final class FrostOverlayRenderer {
                 }
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     if (be instanceof FrostHolder holder
-                            && holder.hearthworks$getFrost() > MIN_FROST
+                            && holder.hearthworks$getFrost() > TRACK_FROST
                             && player.distanceToSqr(Vec3.atCenterOf(be.getBlockPos())) <= rangeSq) {
                         NEARBY.add(be);
                     }

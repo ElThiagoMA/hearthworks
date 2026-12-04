@@ -22,6 +22,7 @@ public class Hearthworks {
         modContainer.registerConfig(ModConfig.Type.COMMON, HearthConfig.SPEC);
         HearthBlocks.BLOCKS.register(modEventBus);
         HearthBlocks.ITEMS.register(modEventBus);
+        HearthBlockEntities.TYPES.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         modEventBus.addListener(this::addCreative);
     }
