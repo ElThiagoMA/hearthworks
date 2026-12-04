@@ -43,6 +43,10 @@ NeoForge 1.21.1 · Create 6.0.x · Tough As Nails 10.1.x
      que el espectador de la serie entienda qué pasa. Se ven además copos de nieve sobre las máquinas desde el 50 %.
    - **Guardahielo:** receta de 4 lingotes de cobre, 4 polvos de blaze y 1 carcasa de cobre de Create. Emite luz 7.
      Desde 0.3.0 tiene textura animada (núcleo que pulsa, brillo que recorre el borde) y suelta copos y chispas.
+     Desde 0.4.0 además **muestra que trabaja**: una onda de polvo helado barre el suelo hasta el radio de
+     protección (lenta en reposo, más rápida y con un campanilleo suave cuando está derritiendo algo); hacia cada
+     máquina con escarcha dentro del radio viajan chispas cálidas desde el bloque, y la máquina suelta gotas de
+     deshielo y un poco de vapor, más cuanta más escarcha le queda. Es solo visual y se apaga con `visual_overlay=false`.
    - **Capa de escarcha visible (0.3.0):** las máquinas con escarcha se cubren de una capa de hielo translúcida que
      sigue su forma, más gruesa y opaca a medida que se congelan. Se dibuja desde el evento de render del mundo, así
      que funciona igual con o sin Flywheel. Config: `visual_overlay` (true/false) y `overlay_range` (8–128 bloques).
@@ -56,7 +60,7 @@ Necesitas Java 21.
 ./gradlew build
 ```
 
-El jar queda en `build/libs/hearthworks-0.3.0.jar`. Create y TAN se bajan del Maven de Modrinth como `compileOnly`
+El jar queda en `build/libs/hearthworks-0.4.0.jar`. Create y TAN se bajan del Maven de Modrinth como `compileOnly`
 (solo se usan sus APIs). El workflow de `.github/workflows/build.yml` hace lo mismo si lo subes a GitHub.
 
 Para probarlo, copia el jar a la carpeta `mods` de una instancia que ya tenga Create y TAN. Create 6.0.10 trae
